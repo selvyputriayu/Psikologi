@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psikologi Tingkat Stres Siswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ff66b2;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #ff3399;
+    }
+    button {
+      background: #ff66b2;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #ff3399;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .hidden { display: none; }
+    nav button { margin-right: 5px; }
+  </style>
+</head>
+<body><header>
+  <h1>Web Psikologi Tingkat Stres Siswa</h1>
+</header><div class="container" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Nama Pengguna" />
+  <input type="password" id="password" placeholder="Password" />
+  <button onclick="login()">Login</button>
+</div><div class="container hidden" id="mainBox">
+  <nav>
+    <button onclick="showSection('quiz')">Kuis Diagnosa</button>
+    <button onclick="showSection('dampak')">Dampak Stres</button>
+    <button onclick="showSection('tips')">Tips Mengatasi</button>
+    <button onclick="logout()">Logout</button>
+  </nav>  <div id="quiz" class="section">
+    <h2>Kuis Diagnosa Stres</h2>
+    <p>1. Saya sering merasa lelah meskipun tidak banyak aktivitas.</p>
+    <input type="radio" name="q1" value="1"> Ya
+    <input type="radio" name="q1" value="0"> Tidak<p>2. Saya merasa cemas berlebihan dengan tugas sekolah.</p>
+<input type="radio" name="q2" value="1"> Ya
+<input type="radio" name="q2" value="0"> Tidak
+
+<p>3. Saya sulit tidur karena memikirkan pelajaran.</p>
+<input type="radio" name="q3" value="1"> Ya
+<input type="radio" name="q3" value="0"> Tidak
+
+<button onclick="hitungStres()">Lihat Hasil</button>
+<p id="hasil"></p>
+
+  </div>  <div id="dampak" class="section hidden">
+    <h2>Dampak Stres pada Siswa</h2>
+    <ul>
+      <li>Menurunnya konsentrasi belajar</li>
+      <li>Mudah lelah dan sakit kepala</li>
+      <li>Emosi tidak stabil</li>
+      <li>Prestasi belajar menurun</li>
+    </ul>
+  </div>  <div id="tips" class="section hidden">
+    <h2>Tips Mengatasi Stres</h2>
+    <ul>
+      <li>Mengatur waktu belajar dan istirahat</li>
+      <li>Berolahraga ringan secara rutin</li>
+      <li>Berbicara dengan teman atau guru</li>
+      <li>Melakukan relaksasi dan hobi</li>
+    </ul>
+  </div>
+</div><script>
+  function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+
+    if (user && pass) {
+      localStorage.setItem('login', 'true');
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('mainBox').classList.remove('hidden');
+    } else {
+      alert('Nama dan password harus diisi');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('login');
+    document.getElementById('mainBox').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function hitungStres() {
+    let score = 0;
+    document.querySelectorAll('input[type=radio]:checked').forEach(r => score += parseInt(r.value));
+
+    let hasil = '';
+    if (score <= 1) hasil = 'Tingkat stres rendah';
+    else if (score == 2) hasil = 'Tingkat stres sedang';
+    else hasil = 'Tingkat stres tinggi';
+
+    document.getElementById('hasil').innerText = hasil;
+  }
+
+  if (localStorage.getItem('login')) {
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('mainBox').classList.remove('hidden');
+  }
+</script></body>
+</html>
